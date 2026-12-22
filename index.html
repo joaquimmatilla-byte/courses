@@ -5,32 +5,206 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>courses</title>
   <style>
-    :root { --primary: #2563eb; --bg: #f8fafc; --card: #fff; --text: #1e293b; --muted: #94a3b8; --border: #e2e8f0; }
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --bg: #f8fafc;
+      --card: #fff;
+      --text: #1e293b;
+      --muted: #94a3b8;
+      --border: #e2e8f0;
+    }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; }
-    .container { max-width: 600px; margin: 0 auto; padding-bottom: 40px; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 14px;
+    }
+    .container { max-width: 600px; margin: 0 auto; padding-bottom: 50px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     h1 { font-size: 1.4rem; margin: 0; }
-    .status { font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: #166534; font-weight: 600; }
+    .status {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 600;
+    }
     .status.off { background: #fee2e2; color: #991b1b; }
+
     .share-bar { display: flex; gap: 8px; margin-bottom: 14px; }
-    .share-bar input { flex: 1; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; background: #fff; color: #475569; }
+    .share-bar input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      background: #fff;
+      color: #475569;
+    }
+
+    /* Onglets */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .badge {
+      font-size: 0.75rem;
+      background: #dbeafe;
+      color: var(--primary);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
     .add-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .add-bar input, .add-bar select { padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; background: #fff; }
-    .add-bar input { flex: 1; min-width: 160px; }
-    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
-    .btn-ghost { background: transparent; color: #64748b; border: 1px solid var(--border); }
-    .section { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    .section h2 { font-size: 0.95rem; margin: 0 0 8px 0; color: #475569; }
+    .add-bar input, .add-bar select {
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .add-bar input { flex: 1; min-width: 150px; }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-success {
+      background: var(--success);
+      width: 100%;
+      padding: 13px;
+      font-size: 1rem;
+      border-radius: 10px;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #64748b;
+      border: 1px solid var(--border);
+    }
+
+    .section {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .section h2 {
+      font-size: 0.95rem;
+      margin: 0 0 8px 0;
+      color: #475569;
+    }
     ul { list-style: none; padding: 0; margin: 0; }
-    li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 4px; border-bottom: 1px solid #f1f5f9; }
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 4px;
+      border-bottom: 1px solid #f1f5f9;
+    }
     li:last-child { border-bottom: none; }
-    label { display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer; }
-    input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+      user-select: none;
+    }
+    input[type="checkbox"] {
+      width: 21px;
+      height: 21px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+    .shop-tab input[type="checkbox"] { accent-color: var(--success); }
     .done { text-decoration: line-through; color: var(--muted); }
-    .del { background: none; border: none; color: #cbd5e1; font-size: 1.1rem; cursor: pointer; padding: 4px 8px; }
+    .selected-text { font-weight: 600; color: var(--primary-dark); }
+    .del {
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
     .del:hover { color: #ef4444; }
-    .actions { display: flex; gap: 8px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+
+    .empty-state {
+      text-align: center;
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px 16px;
+      color: #64748b;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .progress-bar {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .actions-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -45,26 +219,51 @@
       <button id="copyBtn" class="btn btn-ghost" type="button">Copier lien</button>
     </div>
 
-    <form id="addForm" class="add-bar">
-      <input id="itemInput" type="text" placeholder="Ajouter un article..." required />
-      <select id="catInput">
-        <option value="Fruits & Légumes">🥦 Fruits & Légumes</option>
-        <option value="Crèmerie & Fromages">🧀 Crèmerie</option>
-        <option value="Charcuterie & Poisson">🥓 Charcuterie / Poisson</option>
-        <option value="Épicerie & Apéro">🥖 Épicerie / Apéro</option>
-        <option value="Surgelés">❄️ Surgelés</option>
-        <option value="Boissons">🍷 Boissons</option>
-        <option value="Hygiène">🧴 Hygiène</option>
-        <option value="Autre">📦 Autre</option>
-      </select>
-      <button class="btn" type="submit">+</button>
-    </form>
+    <div class="tabs">
+      <button id="tabPrepare" class="tab-btn active" type="button">
+        📝 Préparer <span id="countNeeded" class="badge">0</span>
+      </button>
+      <button id="tabShop" class="tab-btn" type="button">
+        🛍️ En magasin <span id="countRemaining" class="badge">0</span>
+      </button>
+    </div>
 
-    <div id="listRoot"></div>
+    <!-- ONGLET 1 : PRÉPARER LA LISTE -->
+    <div id="viewPrepare">
+      <form id="addForm" class="add-bar">
+        <input id="itemInput" type="text" placeholder="Ajouter un nouvel article au catalogue..." required />
+        <select id="catInput">
+          <option value="Fruits & Légumes">🥦 Fruits & Légumes</option>
+          <option value="Crèmerie & Fromages">🧀 Crèmerie & Fromages</option>
+          <option value="Charcuterie, Viande & Poisson">🥓 Viande / Poisson</option>
+          <option value="Boulangerie & Épicerie">🥖 Boulangerie & Épicerie</option>
+          <option value="Surgelés">❄️ Surgelés</option>
+          <option value="Boissons">🍷 Boissons</option>
+          <option value="Hygiène & Maison">🧴 Hygiène & Maison</option>
+          <option value="Autre">📦 Autre</option>
+        </select>
+        <button class="btn" type="submit">+</button>
+      </form>
 
-    <div class="actions">
-      <button id="uncheckAll" class="btn btn-ghost" type="button">Tout décocher</button>
-      <button id="clearDone" class="btn btn-ghost" type="button">Supprimer cochés</button>
+      <div id="prepareRoot"></div>
+
+      <div class="actions-row" style="margin-top:16px;">
+        <button id="clearNeededBtn" class="btn btn-ghost" type="button">Tout désélectionner</button>
+      </div>
+    </div>
+
+    <!-- ONGLET 2 : EN MAGASIN -->
+    <div id="viewShop" class="shop-tab hidden">
+      <div class="progress-bar">
+        <span id="shopSummary">0 / 0 acheté(s)</span>
+        <button id="uncheckBoughtBtn" class="btn btn-ghost" type="button" style="padding:5px 10px;font-size:0.8rem;">Tout décocher</button>
+      </div>
+
+      <div id="shopRoot"></div>
+
+      <div class="actions">
+        <button id="finishBtn" class="btn btn-success" type="button">✅ Courses terminées</button>
+      </div>
     </div>
   </div>
 
@@ -102,40 +301,131 @@
     const itemsRef = ref(db, `salons/${room}/items`);
 
     const statusEl = document.getElementById("status");
-    const listRoot = document.getElementById("listRoot");
+    const prepareRoot = document.getElementById("prepareRoot");
+    const shopRoot = document.getElementById("shopRoot");
+    const countNeededEl = document.getElementById("countNeeded");
+    const countRemainingEl = document.getElementById("countRemaining");
+    const shopSummaryEl = document.getElementById("shopSummary");
+
+    const tabPrepare = document.getElementById("tabPrepare");
+    const tabShop = document.getElementById("tabShop");
+    const viewPrepare = document.getElementById("viewPrepare");
+    const viewShop = document.getElementById("viewShop");
+
     let currentData = {};
     let seeded = false;
+    let activeTab = "prepare";
+
+    function switchTab(tab) {
+      activeTab = tab;
+      if (tab === "prepare") {
+        tabPrepare.classList.add("active");
+        tabShop.classList.remove("active");
+        viewPrepare.classList.remove("hidden");
+        viewShop.classList.add("hidden");
+      } else {
+        tabShop.classList.add("active");
+        tabPrepare.classList.remove("active");
+        viewShop.classList.remove("hidden");
+        viewPrepare.classList.add("hidden");
+      }
+    }
+
+    tabPrepare.onclick = () => switchTab("prepare");
+    tabShop.onclick = () => switchTab("shop");
 
     const DEFAULT_ITEMS = [
-      { text: "Bananes", cat: "Fruits & Légumes" },
-      { text: "1 mangue", cat: "Fruits & Légumes" },
-      { text: "1 citron", cat: "Fruits & Légumes" },
-      { text: "2 champignons (pour farcir)", cat: "Fruits & Légumes" },
-      { text: "Pommes de terre grenailles", cat: "Fruits & Légumes" },
-      { text: "Ail", cat: "Fruits & Légumes" },
-      { text: "Oignons", cat: "Fruits & Légumes" },
-      { text: "Ciboulette", cat: "Fruits & Légumes" },
-      { text: "3 Monts d'Or", cat: "Crèmerie & Fromages" },
-      { text: "2 Boursins", cat: "Crèmerie & Fromages" },
-      { text: "2 St Moret", cat: "Crèmerie & Fromages" },
-      { text: "Gruyère", cat: "Crèmerie & Fromages" },
-      { text: "Beurre salé", cat: "Crèmerie & Fromages" },
-      { text: "Jambon blanc (×2)", cat: "Charcuterie & Poisson" },
-      { text: "Jambon de pays", cat: "Charcuterie & Poisson" },
-      { text: "2 poitrines fumées", cat: "Charcuterie & Poisson" },
-      { text: "Saumon fumé", cat: "Charcuterie & Poisson" },
-      { text: "Crevettes cuites (pas les toutes petites)", cat: "Charcuterie & Poisson" },
-      { text: "Pain de mie sans croûte", cat: "Épicerie & Apéro" },
-      { text: "Toasts", cat: "Épicerie & Apéro" },
-      { text: "2 pâtes feuilletées", cat: "Épicerie & Apéro" },
-      { text: "Chips normales", cat: "Épicerie & Apéro" },
-      { text: "Chips au fromage", cat: "Épicerie & Apéro" },
-      { text: "2 bûches glacées", cat: "Surgelés" },
-      { text: "2 vins blancs", cat: "Boissons" },
-      { text: "Bières", cat: "Boissons" },
-      { text: "Soda light", cat: "Boissons" },
-      { text: "Bain de bouche", cat: "Hygiène" }
+      // Fruits & Légumes
+      { text: "Bananes", cat: "Fruits & Légumes", needed: true },
+      { text: "1 mangue", cat: "Fruits & Légumes", needed: true },
+      { text: "1 citron", cat: "Fruits & Légumes", needed: true },
+      { text: "2 champignons (pour farcir)", cat: "Fruits & Légumes", needed: true },
+      { text: "Pommes de terre grenailles", cat: "Fruits & Légumes", needed: true },
+      { text: "Ail", cat: "Fruits & Légumes", needed: true },
+      { text: "Oignons", cat: "Fruits & Légumes", needed: true },
+      { text: "Ciboulette", cat: "Fruits & Légumes", needed: true },
+      { text: "Pommes", cat: "Fruits & Légumes", needed: false },
+      { text: "Tomates", cat: "Fruits & Légumes", needed: false },
+      { text: "Salade", cat: "Fruits & Légumes", needed: false },
+      { text: "Carottes", cat: "Fruits & Légumes", needed: false },
+      { text: "Courgettes", cat: "Fruits & Légumes", needed: false },
+      { text: "Avocats", cat: "Fruits & Légumes", needed: false },
+      { text: "Échalotes", cat: "Fruits & Légumes", needed: false },
+      { text: "Persil", cat: "Fruits & Légumes", needed: false },
+
+      // Crèmerie & Fromages
+      { text: "3 Monts d'Or", cat: "Crèmerie & Fromages", needed: true },
+      { text: "2 Boursins", cat: "Crèmerie & Fromages", needed: true },
+      { text: "2 St Moret", cat: "Crèmerie & Fromages", needed: true },
+      { text: "Gruyère", cat: "Crèmerie & Fromages", needed: true },
+      { text: "Beurre salé", cat: "Crèmerie & Fromages", needed: true },
+      { text: "Lait", cat: "Crèmerie & Fromages", needed: false },
+      { text: "Œufs", cat: "Crèmerie & Fromages", needed: false },
+      { text: "Yaourts", cat: "Crèmerie & Fromages", needed: false },
+      { text: "Crème fraîche", cat: "Crèmerie & Fromages", needed: false },
+      { text: "Mozzarella", cat: "Crèmerie & Fromages", needed: false },
+      { text: "Parmesan", cat: "Crèmerie & Fromages", needed: false },
+
+      // Charcuterie, Viande & Poisson
+      { text: "Jambon blanc (×2)", cat: "Charcuterie, Viande & Poisson", needed: true },
+      { text: "Jambon de pays", cat: "Charcuterie, Viande & Poisson", needed: true },
+      { text: "2 poitrines fumées", cat: "Charcuterie, Viande & Poisson", needed: true },
+      { text: "Saumon fumé", cat: "Charcuterie, Viande & Poisson", needed: true },
+      { text: "Crevettes cuites (pas les toutes petites)", cat: "Charcuterie, Viande & Poisson", needed: true },
+      { text: "Lardons", cat: "Charcuterie, Viande & Poisson", needed: false },
+      { text: "Poulet (blancs / filets)", cat: "Charcuterie, Viande & Poisson", needed: false },
+      { text: "Steaks hachés", cat: "Charcuterie, Viande & Poisson", needed: false },
+      { text: "Saucisson", cat: "Charcuterie, Viande & Poisson", needed: false },
+      { text: "Thon en boîte", cat: "Charcuterie, Viande & Poisson", needed: false },
+
+      // Boulangerie & Épicerie
+      { text: "Pain de mie sans croûte", cat: "Boulangerie & Épicerie", needed: true },
+      { text: "Toasts", cat: "Boulangerie & Épicerie", needed: true },
+      { text: "2 pâtes feuilletées", cat: "Boulangerie & Épicerie", needed: true },
+      { text: "Chips normales", cat: "Boulangerie & Épicerie", needed: true },
+      { text: "Chips au fromage", cat: "Boulangerie & Épicerie", needed: true },
+      { text: "Pâtes", cat: "Boulangerie & Épicerie", needed: false },
+      { text: "Riz", cat: "Boulangerie & Épicerie", needed: false },
+      { text: "Huile d'olive", cat: "Boulangerie & Épicerie", needed: false },
+      { text: "Sel / Poivre", cat: "Boulangerie & Épicerie", needed: false },
+      { text: "Sauce tomate", cat: "Boulangerie & Épicerie", needed: false },
+      { text: "Café", cat: "Boulangerie & Épicerie", needed: false },
+      { text: "Biscuits / Gâteaux", cat: "Boulangerie & Épicerie", needed: false },
+      { text: "Chocolat", cat: "Boulangerie & Épicerie", needed: false },
+
+      // Surgelés
+      { text: "2 bûches glacées", cat: "Surgelés", needed: true },
+      { text: "Glace", cat: "Surgelés", needed: false },
+      { text: "Légumes surgelés", cat: "Surgelés", needed: false },
+      { text: "Frites surgelées", cat: "Surgelés", needed: false },
+      { text: "Pizza surgelée", cat: "Surgelés", needed: false },
+
+      // Boissons
+      { text: "2 vins blancs", cat: "Boissons", needed: true },
+      { text: "Bières", cat: "Boissons", needed: true },
+      { text: "Soda light", cat: "Boissons", needed: true },
+      { text: "Eau plate / gazeuse", cat: "Boissons", needed: false },
+      { text: "Jus de fruits", cat: "Boissons", needed: false },
+      { text: "Vin rouge", cat: "Boissons", needed: false },
+
+      // Hygiène & Maison
+      { text: "Bain de bouche", cat: "Hygiène & Maison", needed: true },
+      { text: "Dentifrice", cat: "Hygiène & Maison", needed: false },
+      { text: "Gel douche / Savon", cat: "Hygiène & Maison", needed: false },
+      { text: "Shampoing", cat: "Hygiène & Maison", needed: false },
+      { text: "Papier toilette", cat: "Hygiène & Maison", needed: false },
+      { text: "Essuie-tout", cat: "Hygiène & Maison", needed: false },
+      { text: "Liquide vaisselle", cat: "Hygiène & Maison", needed: false },
+      { text: "Lessive", cat: "Hygiène & Maison", needed: false },
+      { text: "Sacs poubelle", cat: "Hygiène & Maison", needed: false }
     ];
+
+    function normalizeItem(raw) {
+      // Compatibilité avec l'ancien format (checked uniquement)
+      const needed = raw.needed !== undefined ? !!raw.needed : true;
+      const bought = raw.bought !== undefined ? !!raw.bought : !!raw.checked;
+      return { text: raw.text || "", cat: raw.cat || "Autre", needed, bought };
+    }
 
     onValue(itemsRef, (snapshot) => {
       statusEl.textContent = "En direct";
@@ -144,29 +434,46 @@
       if (!val) {
         if (!seeded) {
           seeded = true;
-          DEFAULT_ITEMS.forEach(item => push(itemsRef, { text: item.text, cat: item.cat, checked: false }));
+          DEFAULT_ITEMS.forEach(item => push(itemsRef, { ...item, bought: false }));
         }
         currentData = {};
-        render({});
+        render();
         return;
       }
       seeded = true;
-      currentData = val;
-      render(val);
+      currentData = {};
+      Object.entries(val).forEach(([id, raw]) => {
+        currentData[id] = normalizeItem(raw);
+      });
+      render();
     }, () => {
       statusEl.textContent = "Hors ligne / Erreur";
       statusEl.classList.add("off");
     });
 
-    function render(data) {
+    function groupByCat(entries) {
       const grouped = {};
-      Object.entries(data).forEach(([id, item]) => {
+      entries.forEach(([id, item]) => {
         if (!grouped[item.cat]) grouped[item.cat] = [];
         grouped[item.cat].push({ id, ...item });
       });
+      return grouped;
+    }
 
-      listRoot.innerHTML = "";
-      Object.entries(grouped).forEach(([cat, items]) => {
+    function render() {
+      const allEntries = Object.entries(currentData);
+      const neededEntries = allEntries.filter(([, item]) => item.needed);
+      const boughtCount = neededEntries.filter(([, item]) => item.bought).length;
+      const remainingCount = neededEntries.length - boughtCount;
+
+      countNeededEl.textContent = neededEntries.length;
+      countRemainingEl.textContent = remainingCount;
+      shopSummaryEl.textContent = `${boughtCount} / ${neededEntries.length} acheté(s)`;
+
+      // --- Rendu Onglet 1 : Préparer ---
+      prepareRoot.innerHTML = "";
+      const prepGrouped = groupByCat(allEntries);
+      Object.entries(prepGrouped).forEach(([cat, items]) => {
         const sec = document.createElement("div");
         sec.className = "section";
         sec.innerHTML = `<h2>${cat}</h2>`;
@@ -176,17 +483,22 @@
           const label = document.createElement("label");
           const cb = document.createElement("input");
           cb.type = "checkbox";
-          cb.checked = !!item.checked;
-          cb.onchange = () => update(ref(db, `salons/${room}/items/${item.id}`), { checked: cb.checked });
+          cb.checked = item.needed;
+          cb.onchange = () => {
+            const patch = { needed: cb.checked };
+            if (!cb.checked) patch.bought = false;
+            update(ref(db, `salons/${room}/items/${item.id}`), patch);
+          };
 
           const span = document.createElement("span");
           span.textContent = item.text;
-          if (item.checked) span.className = "done";
+          if (item.needed) span.className = "selected-text";
 
           label.append(cb, span);
 
           const del = document.createElement("button");
           del.className = "del";
+          del.title = "Supprimer du catalogue";
           del.textContent = "✕";
           del.onclick = () => remove(ref(db, `salons/${room}/items/${item.id}`));
 
@@ -194,30 +506,80 @@
           ul.appendChild(li);
         });
         sec.appendChild(ul);
-        listRoot.appendChild(sec);
+        prepareRoot.appendChild(sec);
+      });
+
+      // --- Rendu Onglet 2 : En magasin ---
+      shopRoot.innerHTML = "";
+      if (neededEntries.length === 0) {
+        shopRoot.innerHTML = `<div class="empty-state">Aucun article à acheter pour le moment.<br>Va dans l'onglet <strong>Préparer</strong> pour cocher ta liste.</div>`;
+        return;
+      }
+
+      const shopGrouped = groupByCat(neededEntries);
+      Object.entries(shopGrouped).forEach(([cat, items]) => {
+        const sec = document.createElement("div");
+        sec.className = "section";
+        sec.innerHTML = `<h2>${cat}</h2>`;
+        const ul = document.createElement("ul");
+        items.forEach(item => {
+          const li = document.createElement("li");
+          const label = document.createElement("label");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = item.bought;
+          cb.onchange = () => update(ref(db, `salons/${room}/items/${item.id}`), { bought: cb.checked });
+
+          const span = document.createElement("span");
+          span.textContent = item.text;
+          if (item.bought) span.className = "done";
+
+          label.append(cb, span);
+          li.appendChild(label);
+          ul.appendChild(li);
+        });
+        sec.appendChild(ul);
+        shopRoot.appendChild(sec);
       });
     }
 
+    // Ajouter un article dans le catalogue (et directement sélectionné pour les courses)
     document.getElementById("addForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const input = document.getElementById("itemInput");
       const cat = document.getElementById("catInput").value;
       const text = input.value.trim();
       if (!text) return;
-      push(itemsRef, { text, cat, checked: false });
+      push(itemsRef, { text, cat, needed: true, bought: false });
       input.value = "";
     });
 
-    document.getElementById("uncheckAll").onclick = () => {
+    // Tout désélectionner dans Préparer
+    document.getElementById("clearNeededBtn").onclick = () => {
       Object.keys(currentData).forEach(id => {
-        update(ref(db, `salons/${room}/items/${id}`), { checked: false });
+        if (currentData[id].needed || currentData[id].bought) {
+          update(ref(db, `salons/${room}/items/${id}`), { needed: false, bought: false });
+        }
       });
     };
 
-    document.getElementById("clearDone").onclick = () => {
-      Object.entries(currentData).forEach(([id, item]) => {
-        if (item.checked) remove(ref(db, `salons/${room}/items/${id}`));
+    // Tout décocher dans En magasin
+    document.getElementById("uncheckBoughtBtn").onclick = () => {
+      Object.keys(currentData).forEach(id => {
+        if (currentData[id].bought) {
+          update(ref(db, `salons/${room}/items/${id}`), { bought: false });
+        }
       });
+    };
+
+    // Courses terminées : remet à zéro ce qui a été acheté, garde ce qui n'a pas été pris
+    document.getElementById("finishBtn").onclick = () => {
+      const boughtItems = Object.entries(currentData).filter(([, item]) => item.needed && item.bought);
+      if (boughtItems.length === 0) return;
+      boughtItems.forEach(([id]) => {
+        update(ref(db, `salons/${room}/items/${id}`), { needed: false, bought: false });
+      });
+      switchTab("prepare");
     };
   </script>
 </body>
