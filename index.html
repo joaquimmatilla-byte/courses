@@ -9,6 +9,7 @@
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
       --success: #16a34a;
+      --danger: #ef4444;
       --bg: #f8fafc;
       --card: #fff;
       --text: #1e293b;
@@ -23,7 +24,7 @@
       margin: 0;
       padding: 14px;
     }
-    .container { max-width: 600px; margin: 0 auto; padding-bottom: 50px; }
+    .container { max-width: 600px; margin: 0 auto; padding-bottom: 80px; }
     header {
       display: flex;
       justify-content: space-between;
@@ -62,7 +63,7 @@
       background: #e2e8f0;
       padding: 4px;
       border-radius: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .tab-btn {
       border: none;
@@ -93,15 +94,51 @@
       font-weight: 700;
     }
 
-    .add-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .add-bar input, .add-bar select {
-      padding: 10px;
+    /* Barre d'outils Préparer */
+    .prep-toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 150px;
+      padding: 9px 12px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
+      border-radius: 9px;
+      font-size: 0.92rem;
       background: #fff;
     }
-    .add-bar input { flex: 1; min-width: 150px; }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #475569;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: #dbeafe;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .chip-btn.edit-active {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #991b1b;
+    }
 
     .btn {
       background: var(--primary);
@@ -138,14 +175,22 @@
       font-size: 0.95rem;
       margin: 0 0 8px 0;
       color: #475569;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cat-count {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #94a3b8;
     }
     ul { list-style: none; padding: 0; margin: 0; }
     li {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 7px 4px;
+      gap: 10px;
+      padding: 8px 4px;
       border-bottom: 1px solid #f1f5f9;
     }
     li:last-child { border-bottom: none; }
@@ -156,6 +201,7 @@
       flex: 1;
       cursor: pointer;
       user-select: none;
+      padding: 2px 0;
     }
     input[type="checkbox"] {
       width: 21px;
@@ -167,14 +213,40 @@
     .done { text-decoration: line-through; color: var(--muted); }
     .selected-text { font-weight: 600; color: var(--primary-dark); }
     .del {
-      background: none;
+      background: #fee2e2;
       border: none;
-      color: #cbd5e1;
-      font-size: 1.05rem;
+      color: #b91c1c;
+      font-size: 0.95rem;
+      font-weight: 700;
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      flex-shrink: 0;
     }
-    .del:hover { color: #ef4444; }
+    .del:active { background: #fecaca; }
+
+    /* Ajout rapide inline par rayon */
+    .inline-add {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .inline-add input {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .inline-add input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
 
     .empty-state {
       text-align: center;
@@ -204,6 +276,34 @@
       justify-content: center;
       flex-wrap: wrap;
     }
+
+    /* Toast Annuler */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      font-size: 0.9rem;
+      z-index: 100;
+      max-width: calc(100vw - 28px);
+    }
+    .toast button {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -230,20 +330,13 @@
 
     <!-- ONGLET 1 : PRÉPARER LA LISTE -->
     <div id="viewPrepare">
-      <form id="addForm" class="add-bar">
-        <input id="itemInput" type="text" placeholder="Ajouter un nouvel article au catalogue..." required />
-        <select id="catInput">
-          <option value="Fruits & Légumes">🥦 Fruits & Légumes</option>
-          <option value="Crèmerie & Fromages">🧀 Crèmerie & Fromages</option>
-          <option value="Charcuterie, Viande & Poisson">🥓 Viande / Poisson</option>
-          <option value="Boulangerie & Épicerie">🥖 Boulangerie & Épicerie</option>
-          <option value="Surgelés">❄️ Surgelés</option>
-          <option value="Boissons">🍷 Boissons</option>
-          <option value="Hygiène & Maison">🧴 Hygiène & Maison</option>
-          <option value="Autre">📦 Autre</option>
-        </select>
-        <button class="btn" type="submit">+</button>
-      </form>
+      <div class="prep-toolbar">
+        <input id="searchInput" class="search-input" type="search" placeholder="🔍 Rechercher un produit..." />
+      </div>
+      <div class="filter-row">
+        <button id="filterSelectedBtn" class="chip-btn" type="button">Sélectionnés uniquement</button>
+        <button id="editModeBtn" class="chip-btn" type="button">✏️ Modifier le catalogue</button>
+      </div>
 
       <div id="prepareRoot"></div>
 
@@ -267,9 +360,15 @@
     </div>
   </div>
 
+  <!-- Toast Annuler suppression -->
+  <div id="undoToast" class="toast hidden">
+    <span id="undoText">Article supprimé</span>
+    <button id="undoBtn" type="button">Annuler</button>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getDatabase, ref, onValue, push, update, remove } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+    import { getDatabase, ref, onValue, push, update, remove, set } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
 
     const DB_URL = "https://courses-2fac1-default-rtdb.europe-west1.firebasedatabase.app";
 
@@ -300,6 +399,17 @@
     const db = getDatabase(app);
     const itemsRef = ref(db, `salons/${room}/items`);
 
+    const CATEGORIES_ORDER = [
+      "Fruits & Légumes",
+      "Crèmerie & Fromages",
+      "Charcuterie, Viande & Poisson",
+      "Boulangerie & Épicerie",
+      "Surgelés",
+      "Boissons",
+      "Hygiène & Maison",
+      "Autre"
+    ];
+
     const statusEl = document.getElementById("status");
     const prepareRoot = document.getElementById("prepareRoot");
     const shopRoot = document.getElementById("shopRoot");
@@ -311,13 +421,23 @@
     const tabShop = document.getElementById("tabShop");
     const viewPrepare = document.getElementById("viewPrepare");
     const viewShop = document.getElementById("viewShop");
+    const searchInput = document.getElementById("searchInput");
+    const filterSelectedBtn = document.getElementById("filterSelectedBtn");
+    const editModeBtn = document.getElementById("editModeBtn");
+
+    const undoToast = document.getElementById("undoToast");
+    const undoText = document.getElementById("undoText");
+    const undoBtn = document.getElementById("undoBtn");
 
     let currentData = {};
     let seeded = false;
-    let activeTab = "prepare";
+    let editMode = false;
+    let filterSelectedOnly = false;
+    let searchQuery = "";
+    let lastDeleted = null;
+    let undoTimer = null;
 
     function switchTab(tab) {
-      activeTab = tab;
       if (tab === "prepare") {
         tabPrepare.classList.add("active");
         tabShop.classList.remove("active");
@@ -334,8 +454,45 @@
     tabPrepare.onclick = () => switchTab("prepare");
     tabShop.onclick = () => switchTab("shop");
 
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value.trim().toLowerCase();
+      render();
+    });
+
+    filterSelectedBtn.onclick = () => {
+      filterSelectedOnly = !filterSelectedOnly;
+      filterSelectedBtn.classList.toggle("active", filterSelectedOnly);
+      render();
+    };
+
+    editModeBtn.onclick = () => {
+      editMode = !editMode;
+      editModeBtn.classList.toggle("edit-active", editMode);
+      editModeBtn.textContent = editMode ? "✓ Terminer la modif" : "✏️ Modifier le catalogue";
+      render();
+    };
+
+    function showUndoToast(id, item) {
+      lastDeleted = { id, item };
+      undoText.textContent = `« ${item.text} » supprimé`;
+      undoToast.classList.remove("hidden");
+      clearTimeout(undoTimer);
+      undoTimer = setTimeout(() => {
+        undoToast.classList.add("hidden");
+        lastDeleted = null;
+      }, 5000);
+    }
+
+    undoBtn.onclick = () => {
+      if (!lastDeleted) return;
+      const { id, item } = lastDeleted;
+      set(ref(db, `salons/${room}/items/${id}`), item);
+      undoToast.classList.add("hidden");
+      clearTimeout(undoTimer);
+      lastDeleted = null;
+    };
+
     const DEFAULT_ITEMS = [
-      // Fruits & Légumes
       { text: "Bananes", cat: "Fruits & Légumes", needed: true },
       { text: "1 mangue", cat: "Fruits & Légumes", needed: true },
       { text: "1 citron", cat: "Fruits & Légumes", needed: true },
@@ -353,7 +510,6 @@
       { text: "Échalotes", cat: "Fruits & Légumes", needed: false },
       { text: "Persil", cat: "Fruits & Légumes", needed: false },
 
-      // Crèmerie & Fromages
       { text: "3 Monts d'Or", cat: "Crèmerie & Fromages", needed: true },
       { text: "2 Boursins", cat: "Crèmerie & Fromages", needed: true },
       { text: "2 St Moret", cat: "Crèmerie & Fromages", needed: true },
@@ -366,7 +522,6 @@
       { text: "Mozzarella", cat: "Crèmerie & Fromages", needed: false },
       { text: "Parmesan", cat: "Crèmerie & Fromages", needed: false },
 
-      // Charcuterie, Viande & Poisson
       { text: "Jambon blanc (×2)", cat: "Charcuterie, Viande & Poisson", needed: true },
       { text: "Jambon de pays", cat: "Charcuterie, Viande & Poisson", needed: true },
       { text: "2 poitrines fumées", cat: "Charcuterie, Viande & Poisson", needed: true },
@@ -378,7 +533,6 @@
       { text: "Saucisson", cat: "Charcuterie, Viande & Poisson", needed: false },
       { text: "Thon en boîte", cat: "Charcuterie, Viande & Poisson", needed: false },
 
-      // Boulangerie & Épicerie
       { text: "Pain de mie sans croûte", cat: "Boulangerie & Épicerie", needed: true },
       { text: "Toasts", cat: "Boulangerie & Épicerie", needed: true },
       { text: "2 pâtes feuilletées", cat: "Boulangerie & Épicerie", needed: true },
@@ -393,14 +547,12 @@
       { text: "Biscuits / Gâteaux", cat: "Boulangerie & Épicerie", needed: false },
       { text: "Chocolat", cat: "Boulangerie & Épicerie", needed: false },
 
-      // Surgelés
       { text: "2 bûches glacées", cat: "Surgelés", needed: true },
       { text: "Glace", cat: "Surgelés", needed: false },
       { text: "Légumes surgelés", cat: "Surgelés", needed: false },
       { text: "Frites surgelées", cat: "Surgelés", needed: false },
       { text: "Pizza surgelée", cat: "Surgelés", needed: false },
 
-      // Boissons
       { text: "2 vins blancs", cat: "Boissons", needed: true },
       { text: "Bières", cat: "Boissons", needed: true },
       { text: "Soda light", cat: "Boissons", needed: true },
@@ -408,7 +560,6 @@
       { text: "Jus de fruits", cat: "Boissons", needed: false },
       { text: "Vin rouge", cat: "Boissons", needed: false },
 
-      // Hygiène & Maison
       { text: "Bain de bouche", cat: "Hygiène & Maison", needed: true },
       { text: "Dentifrice", cat: "Hygiène & Maison", needed: false },
       { text: "Gel douche / Savon", cat: "Hygiène & Maison", needed: false },
@@ -421,7 +572,6 @@
     ];
 
     function normalizeItem(raw) {
-      // Compatibilité avec l'ancien format (checked uniquement)
       const needed = raw.needed !== undefined ? !!raw.needed : true;
       const bought = raw.bought !== undefined ? !!raw.bought : !!raw.checked;
       return { text: raw.text || "", cat: raw.cat || "Autre", needed, bought };
@@ -451,13 +601,18 @@
       statusEl.classList.add("off");
     });
 
-    function groupByCat(entries) {
-      const grouped = {};
-      entries.forEach(([id, item]) => {
-        if (!grouped[item.cat]) grouped[item.cat] = [];
-        grouped[item.cat].push({ id, ...item });
+    function getOrderedCategories(grouped) {
+      const keys = Object.keys(grouped);
+      const ordered = CATEGORIES_ORDER.filter(c => keys.includes(c));
+      const extras = keys.filter(c => !CATEGORIES_ORDER.includes(c));
+      return [...ordered, ...extras];
+    }
+
+    function addItemsToCategory(cat, rawText) {
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      lines.forEach(text => {
+        push(itemsRef, { text, cat, needed: true, bought: false });
       });
-      return grouped;
     }
 
     function render() {
@@ -470,13 +625,30 @@
       countRemainingEl.textContent = remainingCount;
       shopSummaryEl.textContent = `${boughtCount} / ${neededEntries.length} acheté(s)`;
 
-      // --- Rendu Onglet 1 : Préparer ---
+      // --- ONGLET 1 : PRÉPARER ---
+      const activeEl = document.activeElement;
+      const focusedCat = activeEl && activeEl.dataset ? activeEl.dataset.addCat : null;
+
+      const prepGrouped = {};
+      CATEGORIES_ORDER.forEach(c => { prepGrouped[c] = []; });
+
+      allEntries.forEach(([id, item]) => {
+        if (filterSelectedOnly && !item.needed) return;
+        if (searchQuery && !item.text.toLowerCase().includes(searchQuery)) return;
+        if (!prepGrouped[item.cat]) prepGrouped[item.cat] = [];
+        prepGrouped[item.cat].push({ id, ...item });
+      });
+
       prepareRoot.innerHTML = "";
-      const prepGrouped = groupByCat(allEntries);
-      Object.entries(prepGrouped).forEach(([cat, items]) => {
+      getOrderedCategories(prepGrouped).forEach(cat => {
+        const items = prepGrouped[cat];
+        if ((searchQuery || filterSelectedOnly) && items.length === 0) return;
+
         const sec = document.createElement("div");
         sec.className = "section";
-        sec.innerHTML = `<h2>${cat}</h2>`;
+        const selectedInCat = items.filter(i => i.needed).length;
+        sec.innerHTML = `<h2><span>${cat}</span><span class="cat-count">${selectedInCat}/${items.length}</span></h2>`;
+
         const ul = document.createElement("ul");
         items.forEach(item => {
           const li = document.createElement("li");
@@ -495,32 +667,88 @@
           if (item.needed) span.className = "selected-text";
 
           label.append(cb, span);
+          li.append(label);
 
-          const del = document.createElement("button");
-          del.className = "del";
-          del.title = "Supprimer du catalogue";
-          del.textContent = "✕";
-          del.onclick = () => remove(ref(db, `salons/${room}/items/${item.id}`));
+          if (editMode) {
+            const del = document.createElement("button");
+            del.className = "del";
+            del.title = "Supprimer du catalogue";
+            del.textContent = "Supprimer";
+            del.onclick = () => {
+              const backup = { text: item.text, cat: item.cat, needed: item.needed, bought: item.bought };
+              remove(ref(db, `salons/${room}/items/${item.id}`));
+              showUndoToast(item.id, backup);
+            };
+            li.append(del);
+          }
 
-          li.append(label, del);
           ul.appendChild(li);
         });
         sec.appendChild(ul);
+
+        // Champ d'ajout rapide inline en bas de chaque rayon
+        if (!searchQuery && !filterSelectedOnly) {
+          const addBox = document.createElement("form");
+          addBox.className = "inline-add";
+          const input = document.createElement("input");
+          input.type = "text";
+          input.placeholder = `+ Ajouter dans ${cat}... (Entrée)`;
+          input.dataset.addCat = cat;
+
+          // Support collage multi-lignes
+          input.addEventListener("paste", (e) => {
+            const text = (e.clipboardData || window.clipboardData).getData("text");
+            if (text && text.includes("\n")) {
+              e.preventDefault();
+              addItemsToCategory(cat, text);
+              input.value = "";
+            }
+          });
+
+          addBox.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const val = input.value.trim();
+            if (!val) return;
+            addItemsToCategory(cat, val);
+            input.value = "";
+            setTimeout(() => {
+              const next = prepareRoot.querySelector(`input[data-add-cat="${CSS.escape(cat)}"]`);
+              if (next) next.focus();
+            }, 30);
+          });
+
+          addBox.appendChild(input);
+          sec.appendChild(addBox);
+        }
+
         prepareRoot.appendChild(sec);
       });
 
-      // --- Rendu Onglet 2 : En magasin ---
+      if (focusedCat) {
+        const toFocus = prepareRoot.querySelector(`input[data-add-cat="${CSS.escape(focusedCat)}"]`);
+        if (toFocus) toFocus.focus();
+      }
+
+      // --- ONGLET 2 : EN MAGASIN ---
       shopRoot.innerHTML = "";
       if (neededEntries.length === 0) {
         shopRoot.innerHTML = `<div class="empty-state">Aucun article à acheter pour le moment.<br>Va dans l'onglet <strong>Préparer</strong> pour cocher ta liste.</div>`;
         return;
       }
 
-      const shopGrouped = groupByCat(neededEntries);
-      Object.entries(shopGrouped).forEach(([cat, items]) => {
+      const shopGrouped = {};
+      neededEntries.forEach(([id, item]) => {
+        if (!shopGrouped[item.cat]) shopGrouped[item.cat] = [];
+        shopGrouped[item.cat].push({ id, ...item });
+      });
+
+      getOrderedCategories(shopGrouped).forEach(cat => {
+        // Articles non achetés en haut, déjà achetés en bas
+        const items = shopGrouped[cat].sort((a, b) => Number(a.bought) - Number(b.bought));
         const sec = document.createElement("div");
         sec.className = "section";
-        sec.innerHTML = `<h2>${cat}</h2>`;
+        const rem = items.filter(i => !i.bought).length;
+        sec.innerHTML = `<h2><span>${cat}</span><span class="cat-count">${rem} restant(s)</span></h2>`;
         const ul = document.createElement("ul");
         items.forEach(item => {
           const li = document.createElement("li");
@@ -543,19 +771,11 @@
       });
     }
 
-    // Ajouter un article dans le catalogue (et directement sélectionné pour les courses)
-    document.getElementById("addForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("itemInput");
-      const cat = document.getElementById("catInput").value;
-      const text = input.value.trim();
-      if (!text) return;
-      push(itemsRef, { text, cat, needed: true, bought: false });
-      input.value = "";
-    });
-
-    // Tout désélectionner dans Préparer
+    // Tout désélectionner dans Préparer (avec confirmation)
     document.getElementById("clearNeededBtn").onclick = () => {
+      const count = Object.values(currentData).filter(i => i.needed || i.bought).length;
+      if (count === 0) return;
+      if (!confirm(`Désélectionner les ${count} article(s) de la liste ?`)) return;
       Object.keys(currentData).forEach(id => {
         if (currentData[id].needed || currentData[id].bought) {
           update(ref(db, `salons/${room}/items/${id}`), { needed: false, bought: false });
@@ -572,10 +792,11 @@
       });
     };
 
-    // Courses terminées : remet à zéro ce qui a été acheté, garde ce qui n'a pas été pris
+    // Courses terminées : confirmation + remet à zéro ce qui a été acheté, garde ce qui n'a pas été pris
     document.getElementById("finishBtn").onclick = () => {
       const boughtItems = Object.entries(currentData).filter(([, item]) => item.needed && item.bought);
       if (boughtItems.length === 0) return;
+      if (!confirm(`Terminer les courses ? ${boughtItems.length} article(s) acheté(s) seront retirés de la liste.`)) return;
       boughtItems.forEach(([id]) => {
         update(ref(db, `salons/${room}/items/${id}`), { needed: false, bought: false });
       });
