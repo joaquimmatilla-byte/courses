@@ -683,7 +683,7 @@
       const base = name
         .toLowerCase()
         .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
+        .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
       return (base || "rayon") + "-" + Math.random().toString(36).slice(2, 5);
@@ -756,8 +756,7 @@
     });
 
     function addItemsToRay(rayId, rawText) {
-      const lines = rawText.split(/?
-/).map(l => l.trim()).filter(Boolean);
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       lines.forEach(text => {
         push(itemsRef, { text, rayId, needed: true, bought: false });
       });
@@ -940,8 +939,7 @@
 
           input.addEventListener("paste", (e) => {
             const text = (e.clipboardData || window.clipboardData).getData("text");
-            if (text && text.includes("
-")) {
+            if (text && text.includes("\n")) {
               e.preventDefault();
               addItemsToRay(ray.id, text);
               input.value = "";
