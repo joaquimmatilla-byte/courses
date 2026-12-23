@@ -24,7 +24,7 @@
       margin: 0;
       padding: 14px;
     }
-    .container { max-width: 600px; margin: 0 auto; padding-bottom: 80px; }
+    .container { max-width: 600px; margin: 0 auto; padding-bottom: 84px; }
     header {
       display: flex;
       justify-content: space-between;
@@ -98,7 +98,7 @@
     .prep-toolbar {
       display: flex;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
       align-items: center;
     }
@@ -123,7 +123,7 @@
       border: 1px solid var(--border);
       background: #fff;
       color: #475569;
-      padding: 6px 12px;
+      padding: 7px 12px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
@@ -171,27 +171,80 @@
       margin-bottom: 12px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
-    .section h2 {
-      font-size: 0.95rem;
-      margin: 0 0 8px 0;
-      color: #475569;
+    .section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
     }
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+    .cat-emoji { font-size: 1.2rem; line-height: 1; }
     .cat-count {
       font-size: 0.78rem;
       font-weight: 600;
       color: #94a3b8;
+      white-space: nowrap;
     }
+    .cat-edit-row {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+      align-items: center;
+    }
+    .cat-emoji-input {
+      width: 52px;
+      text-align: center;
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #f8fafc;
+    }
+    .cat-name-input {
+      flex: 1;
+      min-width: 100px;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: #f8fafc;
+    }
+    .btn-mini {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+      border-radius: 7px;
+      padding: 6px 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-mini.save {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      color: var(--primary-dark);
+    }
+
     ul { list-style: none; padding: 0; margin: 0; }
     li {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 8px 4px;
+      gap: 8px;
+      padding: 7px 4px;
       border-bottom: 1px solid #f1f5f9;
+      flex-wrap: wrap;
     }
     li:last-child { border-bottom: none; }
     label {
@@ -199,6 +252,7 @@
       align-items: center;
       gap: 10px;
       flex: 1;
+      min-width: 160px;
       cursor: pointer;
       user-select: none;
       padding: 2px 0;
@@ -212,14 +266,31 @@
     .shop-tab input[type="checkbox"] { accent-color: var(--success); }
     .done { text-decoration: line-through; color: var(--muted); }
     .selected-text { font-weight: 600; color: var(--primary-dark); }
+
+    .item-edit-group {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .item-edit-input {
+      flex: 1;
+      min-width: 160px;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #f8fafc;
+    }
     .del {
       background: #fee2e2;
       border: none;
       color: #b91c1c;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 7px;
       flex-shrink: 0;
     }
@@ -246,6 +317,52 @@
       outline: none;
       border-color: var(--primary);
       background: #fff;
+    }
+
+    /* Carte création d'un nouveau rayon en bas */
+    .new-ray-card {
+      background: #eff6ff;
+      border: 1px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .new-ray-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+    }
+    .new-ray-form {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .new-ray-emoji {
+      width: 56px;
+      text-align: center;
+      padding: 8px;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 1rem;
+    }
+    .new-ray-name {
+      flex: 1;
+      min-width: 140px;
+      padding: 8px 10px;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.9rem;
+    }
+    .new-ray-item {
+      flex: 1.4;
+      min-width: 170px;
+      padding: 8px 10px;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.9rem;
     }
 
     .empty-state {
@@ -340,6 +457,17 @@
 
       <div id="prepareRoot"></div>
 
+      <!-- Nouveau rayon inline en bas (remplace "Autre") -->
+      <div class="new-ray-card">
+        <h3>➕ Nouveau rayon</h3>
+        <form id="newRayForm" class="new-ray-form">
+          <input id="newRayEmoji" class="new-ray-emoji" type="text" value="🏷️" maxlength="4" aria-label="Emoji du rayon" />
+          <input id="newRayName" class="new-ray-name" type="text" placeholder="Nom du rayon..." required />
+          <input id="newRayItem" class="new-ray-item" type="text" placeholder="1er article (Entrée pour créer)" />
+          <button class="btn" type="submit">Créer</button>
+        </form>
+      </div>
+
       <div class="actions-row" style="margin-top:16px;">
         <button id="clearNeededBtn" class="btn btn-ghost" type="button">Tout désélectionner</button>
       </div>
@@ -398,16 +526,73 @@
     const app = initializeApp({ databaseURL: DB_URL });
     const db = getDatabase(app);
     const itemsRef = ref(db, `salons/${room}/items`);
+    const raysRef = ref(db, `salons/${room}/rayons`);
 
-    const CATEGORIES_ORDER = [
-      "Fruits & Légumes",
-      "Crèmerie & Fromages",
-      "Charcuterie, Viande & Poisson",
-      "Boulangerie & Épicerie",
-      "Surgelés",
-      "Boissons",
-      "Hygiène & Maison",
-      "Autre"
+    const DEFAULT_RAYONS = [
+      { id: "fruits-legumes", name: "Fruits & Légumes", emoji: "🥦", order: 0 },
+      { id: "cremerie", name: "Crèmerie & Fromages", emoji: "🧀", order: 1 },
+      { id: "viande-poisson", name: "Charcuterie, Viande & Poisson", emoji: "🥓", order: 2 },
+      { id: "epicerie", name: "Boulangerie & Épicerie", emoji: "🥖", order: 3 },
+      { id: "surgeles", name: "Surgelés", emoji: "❄️", order: 4 },
+      { id: "boissons", name: "Boissons", emoji: "🍷", order: 5 },
+      { id: "hygiene", name: "Hygiène & Maison", emoji: "🧴", order: 6 }
+    ];
+
+    const DEFAULT_ITEMS = [
+      { text: "Bananes", rayId: "fruits-legumes", needed: true },
+      { text: "1 mangue", rayId: "fruits-legumes", needed: true },
+      { text: "1 citron", rayId: "fruits-legumes", needed: true },
+      { text: "2 champignons (pour farcir)", rayId: "fruits-legumes", needed: true },
+      { text: "Pommes de terre grenailles", rayId: "fruits-legumes", needed: true },
+      { text: "Ail", rayId: "fruits-legumes", needed: true },
+      { text: "Oignons", rayId: "fruits-legumes", needed: true },
+      { text: "Ciboulette", rayId: "fruits-legumes", needed: true },
+      { text: "Pommes", rayId: "fruits-legumes", needed: false },
+      { text: "Tomates", rayId: "fruits-legumes", needed: false },
+      { text: "Salade", rayId: "fruits-legumes", needed: false },
+      { text: "Carottes", rayId: "fruits-legumes", needed: false },
+      { text: "Courgettes", rayId: "fruits-legumes", needed: false },
+      { text: "Avocats", rayId: "fruits-legumes", needed: false },
+
+      { text: "3 Monts d'Or", rayId: "cremerie", needed: true },
+      { text: "2 Boursins", rayId: "cremerie", needed: true },
+      { text: "2 St Moret", rayId: "cremerie", needed: true },
+      { text: "Gruyère", rayId: "cremerie", needed: true },
+      { text: "Beurre salé", rayId: "cremerie", needed: true },
+      { text: "Lait", rayId: "cremerie", needed: false },
+      { text: "Œufs", rayId: "cremerie", needed: false },
+      { text: "Yaourts", rayId: "cremerie", needed: false },
+      { text: "Crème fraîche", rayId: "cremerie", needed: false },
+
+      { text: "Jambon blanc (×2)", rayId: "viande-poisson", needed: true },
+      { text: "Jambon de pays", rayId: "viande-poisson", needed: true },
+      { text: "2 poitrines fumées", rayId: "viande-poisson", needed: true },
+      { text: "Saumon fumé", rayId: "viande-poisson", needed: true },
+      { text: "Crevettes cuites (pas les toutes petites)", rayId: "viande-poisson", needed: true },
+      { text: "Lardons", rayId: "viande-poisson", needed: false },
+      { text: "Poulet", rayId: "viande-poisson", needed: false },
+
+      { text: "Pain de mie sans croûte", rayId: "epicerie", needed: true },
+      { text: "Toasts", rayId: "epicerie", needed: true },
+      { text: "2 pâtes feuilletées", rayId: "epicerie", needed: true },
+      { text: "Chips normales", rayId: "epicerie", needed: true },
+      { text: "Chips au fromage", rayId: "epicerie", needed: true },
+      { text: "Pâtes", rayId: "epicerie", needed: false },
+      { text: "Riz", rayId: "epicerie", needed: false },
+
+      { text: "2 bûches glacées", rayId: "surgeles", needed: true },
+      { text: "Glace", rayId: "surgeles", needed: false },
+      { text: "Légumes surgelés", rayId: "surgeles", needed: false },
+
+      { text: "2 vins blancs", rayId: "boissons", needed: true },
+      { text: "Bières", rayId: "boissons", needed: true },
+      { text: "Soda light", rayId: "boissons", needed: true },
+      { text: "Eau", rayId: "boissons", needed: false },
+
+      { text: "Bain de bouche", rayId: "hygiene", needed: true },
+      { text: "Dentifrice", rayId: "hygiene", needed: false },
+      { text: "Papier toilette", rayId: "hygiene", needed: false },
+      { text: "Liquide vaisselle", rayId: "hygiene", needed: false }
     ];
 
     const statusEl = document.getElementById("status");
@@ -429,8 +614,10 @@
     const undoText = document.getElementById("undoText");
     const undoBtn = document.getElementById("undoBtn");
 
-    let currentData = {};
-    let seeded = false;
+    let currentItems = {};
+    let currentRayons = {};
+    let seededItems = false;
+    let seededRays = false;
     let editMode = false;
     let filterSelectedOnly = false;
     let searchQuery = "";
@@ -492,108 +679,75 @@
       lastDeleted = null;
     };
 
-    const DEFAULT_ITEMS = [
-      { text: "Bananes", cat: "Fruits & Légumes", needed: true },
-      { text: "1 mangue", cat: "Fruits & Légumes", needed: true },
-      { text: "1 citron", cat: "Fruits & Légumes", needed: true },
-      { text: "2 champignons (pour farcir)", cat: "Fruits & Légumes", needed: true },
-      { text: "Pommes de terre grenailles", cat: "Fruits & Légumes", needed: true },
-      { text: "Ail", cat: "Fruits & Légumes", needed: true },
-      { text: "Oignons", cat: "Fruits & Légumes", needed: true },
-      { text: "Ciboulette", cat: "Fruits & Légumes", needed: true },
-      { text: "Pommes", cat: "Fruits & Légumes", needed: false },
-      { text: "Tomates", cat: "Fruits & Légumes", needed: false },
-      { text: "Salade", cat: "Fruits & Légumes", needed: false },
-      { text: "Carottes", cat: "Fruits & Légumes", needed: false },
-      { text: "Courgettes", cat: "Fruits & Légumes", needed: false },
-      { text: "Avocats", cat: "Fruits & Légumes", needed: false },
-      { text: "Échalotes", cat: "Fruits & Légumes", needed: false },
-      { text: "Persil", cat: "Fruits & Légumes", needed: false },
+    function slugifyRayId(name) {
+      const base = name
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      return (base || "rayon") + "-" + Math.random().toString(36).slice(2, 5);
+    }
 
-      { text: "3 Monts d'Or", cat: "Crèmerie & Fromages", needed: true },
-      { text: "2 Boursins", cat: "Crèmerie & Fromages", needed: true },
-      { text: "2 St Moret", cat: "Crèmerie & Fromages", needed: true },
-      { text: "Gruyère", cat: "Crèmerie & Fromages", needed: true },
-      { text: "Beurre salé", cat: "Crèmerie & Fromages", needed: true },
-      { text: "Lait", cat: "Crèmerie & Fromages", needed: false },
-      { text: "Œufs", cat: "Crèmerie & Fromages", needed: false },
-      { text: "Yaourts", cat: "Crèmerie & Fromages", needed: false },
-      { text: "Crème fraîche", cat: "Crèmerie & Fromages", needed: false },
-      { text: "Mozzarella", cat: "Crèmerie & Fromages", needed: false },
-      { text: "Parmesan", cat: "Crèmerie & Fromages", needed: false },
-
-      { text: "Jambon blanc (×2)", cat: "Charcuterie, Viande & Poisson", needed: true },
-      { text: "Jambon de pays", cat: "Charcuterie, Viande & Poisson", needed: true },
-      { text: "2 poitrines fumées", cat: "Charcuterie, Viande & Poisson", needed: true },
-      { text: "Saumon fumé", cat: "Charcuterie, Viande & Poisson", needed: true },
-      { text: "Crevettes cuites (pas les toutes petites)", cat: "Charcuterie, Viande & Poisson", needed: true },
-      { text: "Lardons", cat: "Charcuterie, Viande & Poisson", needed: false },
-      { text: "Poulet (blancs / filets)", cat: "Charcuterie, Viande & Poisson", needed: false },
-      { text: "Steaks hachés", cat: "Charcuterie, Viande & Poisson", needed: false },
-      { text: "Saucisson", cat: "Charcuterie, Viande & Poisson", needed: false },
-      { text: "Thon en boîte", cat: "Charcuterie, Viande & Poisson", needed: false },
-
-      { text: "Pain de mie sans croûte", cat: "Boulangerie & Épicerie", needed: true },
-      { text: "Toasts", cat: "Boulangerie & Épicerie", needed: true },
-      { text: "2 pâtes feuilletées", cat: "Boulangerie & Épicerie", needed: true },
-      { text: "Chips normales", cat: "Boulangerie & Épicerie", needed: true },
-      { text: "Chips au fromage", cat: "Boulangerie & Épicerie", needed: true },
-      { text: "Pâtes", cat: "Boulangerie & Épicerie", needed: false },
-      { text: "Riz", cat: "Boulangerie & Épicerie", needed: false },
-      { text: "Huile d'olive", cat: "Boulangerie & Épicerie", needed: false },
-      { text: "Sel / Poivre", cat: "Boulangerie & Épicerie", needed: false },
-      { text: "Sauce tomate", cat: "Boulangerie & Épicerie", needed: false },
-      { text: "Café", cat: "Boulangerie & Épicerie", needed: false },
-      { text: "Biscuits / Gâteaux", cat: "Boulangerie & Épicerie", needed: false },
-      { text: "Chocolat", cat: "Boulangerie & Épicerie", needed: false },
-
-      { text: "2 bûches glacées", cat: "Surgelés", needed: true },
-      { text: "Glace", cat: "Surgelés", needed: false },
-      { text: "Légumes surgelés", cat: "Surgelés", needed: false },
-      { text: "Frites surgelées", cat: "Surgelés", needed: false },
-      { text: "Pizza surgelée", cat: "Surgelés", needed: false },
-
-      { text: "2 vins blancs", cat: "Boissons", needed: true },
-      { text: "Bières", cat: "Boissons", needed: true },
-      { text: "Soda light", cat: "Boissons", needed: true },
-      { text: "Eau plate / gazeuse", cat: "Boissons", needed: false },
-      { text: "Jus de fruits", cat: "Boissons", needed: false },
-      { text: "Vin rouge", cat: "Boissons", needed: false },
-
-      { text: "Bain de bouche", cat: "Hygiène & Maison", needed: true },
-      { text: "Dentifrice", cat: "Hygiène & Maison", needed: false },
-      { text: "Gel douche / Savon", cat: "Hygiène & Maison", needed: false },
-      { text: "Shampoing", cat: "Hygiène & Maison", needed: false },
-      { text: "Papier toilette", cat: "Hygiène & Maison", needed: false },
-      { text: "Essuie-tout", cat: "Hygiène & Maison", needed: false },
-      { text: "Liquide vaisselle", cat: "Hygiène & Maison", needed: false },
-      { text: "Lessive", cat: "Hygiène & Maison", needed: false },
-      { text: "Sacs poubelle", cat: "Hygiène & Maison", needed: false }
-    ];
+    function mapLegacyCatToRayId(cat) {
+      const map = {
+        "Fruits & Légumes": "fruits-legumes",
+        "Crèmerie & Fromages": "cremerie",
+        "Charcuterie, Viande & Poisson": "viande-poisson",
+        "Boulangerie & Épicerie": "epicerie",
+        "Surgelés": "surgeles",
+        "Boissons": "boissons",
+        "Hygiène & Maison": "hygiene"
+      };
+      return map[cat] || "autre";
+    }
 
     function normalizeItem(raw) {
       const needed = raw.needed !== undefined ? !!raw.needed : true;
       const bought = raw.bought !== undefined ? !!raw.bought : !!raw.checked;
-      return { text: raw.text || "", cat: raw.cat || "Autre", needed, bought };
+      const rayId = raw.rayId || mapLegacyCatToRayId(raw.cat || "");
+      return { text: raw.text || "", rayId, needed, bought };
     }
+
+    onValue(raysRef, (snapshot) => {
+      statusEl.textContent = "En direct";
+      statusEl.classList.remove("off");
+      const val = snapshot.val();
+      if (!val) {
+        if (!seededRays) {
+          seededRays = true;
+          DEFAULT_RAYONS.forEach(r => set(ref(db, `salons/${room}/rayons/${r.id}`), { name: r.name, emoji: r.emoji, order: r.order }));
+        }
+        currentRayons = {};
+        DEFAULT_RAYONS.forEach(r => { currentRayons[r.id] = { name: r.name, emoji: r.emoji, order: r.order }; });
+        render();
+        return;
+      }
+      seededRays = true;
+      currentRayons = val;
+      render();
+    }, () => {
+      statusEl.textContent = "Hors ligne / Erreur";
+      statusEl.classList.add("off");
+    });
 
     onValue(itemsRef, (snapshot) => {
       statusEl.textContent = "En direct";
       statusEl.classList.remove("off");
       const val = snapshot.val();
       if (!val) {
-        if (!seeded) {
-          seeded = true;
+        if (!seededItems) {
+          seededItems = true;
           DEFAULT_ITEMS.forEach(item => push(itemsRef, { ...item, bought: false }));
         }
-        currentData = {};
+        currentItems = {};
         render();
         return;
       }
-      seeded = true;
-      currentData = {};
+      seededItems = true;
+      currentItems = {};
       Object.entries(val).forEach(([id, raw]) => {
-        currentData[id] = normalizeItem(raw);
+        currentItems[id] = normalizeItem(raw);
       });
       render();
     }, () => {
@@ -601,22 +755,33 @@
       statusEl.classList.add("off");
     });
 
-    function getOrderedCategories(grouped) {
-      const keys = Object.keys(grouped);
-      const ordered = CATEGORIES_ORDER.filter(c => keys.includes(c));
-      const extras = keys.filter(c => !CATEGORIES_ORDER.includes(c));
-      return [...ordered, ...extras];
-    }
-
-    function addItemsToCategory(cat, rawText) {
-      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    function addItemsToRay(rayId, rawText) {
+      const lines = rawText.split(/?
+/).map(l => l.trim()).filter(Boolean);
       lines.forEach(text => {
-        push(itemsRef, { text, cat, needed: true, bought: false });
+        push(itemsRef, { text, rayId, needed: true, bought: false });
       });
     }
 
+    function getSortedRayons(extraRayIds = []) {
+      const entries = Object.entries(currentRayons).map(([id, r]) => ({
+        id,
+        name: r.name || id,
+        emoji: r.emoji || "🏷️",
+        order: typeof r.order === "number" ? r.order : 999
+      }));
+      const knownIds = new Set(entries.map(e => e.id));
+      extraRayIds.forEach(id => {
+        if (!knownIds.has(id)) {
+          entries.push({ id, name: id === "autre" ? "Autre" : id, emoji: "🏷️", order: 999 });
+          knownIds.add(id);
+        }
+      });
+      return entries.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, "fr"));
+    }
+
     function render() {
-      const allEntries = Object.entries(currentData);
+      const allEntries = Object.entries(currentItems);
       const neededEntries = allEntries.filter(([, item]) => item.needed);
       const boughtCount = neededEntries.filter(([, item]) => item.bought).length;
       const remainingCount = neededEntries.length - boughtCount;
@@ -625,61 +790,139 @@
       countRemainingEl.textContent = remainingCount;
       shopSummaryEl.textContent = `${boughtCount} / ${neededEntries.length} acheté(s)`;
 
-      // --- ONGLET 1 : PRÉPARER ---
       const activeEl = document.activeElement;
-      const focusedCat = activeEl && activeEl.dataset ? activeEl.dataset.addCat : null;
+      const focusedRayId = activeEl && activeEl.dataset ? activeEl.dataset.addRay : null;
+      const focusedEditItemId = activeEl && activeEl.dataset ? activeEl.dataset.editItem : null;
+      const focusedRayNameId = activeEl && activeEl.dataset ? activeEl.dataset.editRayName : null;
 
+      // --- ONGLET 1 : PRÉPARER ---
       const prepGrouped = {};
-      CATEGORIES_ORDER.forEach(c => { prepGrouped[c] = []; });
-
       allEntries.forEach(([id, item]) => {
         if (filterSelectedOnly && !item.needed) return;
         if (searchQuery && !item.text.toLowerCase().includes(searchQuery)) return;
-        if (!prepGrouped[item.cat]) prepGrouped[item.cat] = [];
-        prepGrouped[item.cat].push({ id, ...item });
+        if (!prepGrouped[item.rayId]) prepGrouped[item.rayId] = [];
+        prepGrouped[item.rayId].push({ id, ...item });
       });
 
+      const raysForPrep = getSortedRayons(Object.keys(prepGrouped));
       prepareRoot.innerHTML = "";
-      getOrderedCategories(prepGrouped).forEach(cat => {
-        const items = prepGrouped[cat];
+
+      raysForPrep.forEach(ray => {
+        const items = prepGrouped[ray.id] || [];
         if ((searchQuery || filterSelectedOnly) && items.length === 0) return;
 
         const sec = document.createElement("div");
         sec.className = "section";
-        const selectedInCat = items.filter(i => i.needed).length;
-        sec.innerHTML = `<h2><span>${cat}</span><span class="cat-count">${selectedInCat}/${items.length}</span></h2>`;
+
+        const header = document.createElement("div");
+        header.className = "section-header";
+
+        if (editMode) {
+          const editRow = document.createElement("div");
+          editRow.className = "cat-edit-row";
+
+          const emojiInput = document.createElement("input");
+          emojiInput.className = "cat-emoji-input";
+          emojiInput.type = "text";
+          emojiInput.value = ray.emoji;
+          emojiInput.maxLength = 4;
+
+          const nameInput = document.createElement("input");
+          nameInput.className = "cat-name-input";
+          nameInput.type = "text";
+          nameInput.value = ray.name;
+          nameInput.dataset.editRayName = ray.id;
+
+          const saveBtn = document.createElement("button");
+          saveBtn.className = "btn-mini save";
+          saveBtn.type = "button";
+          saveBtn.textContent = "OK";
+          const commitRay = () => {
+            const newName = nameInput.value.trim() || ray.name;
+            const newEmoji = emojiInput.value.trim() || ray.emoji;
+            set(ref(db, `salons/${room}/rayons/${ray.id}`), {
+              name: newName,
+              emoji: newEmoji,
+              order: ray.order
+            });
+          };
+          saveBtn.onclick = commitRay;
+          nameInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") { e.preventDefault(); commitRay(); }
+          });
+
+          editRow.append(emojiInput, nameInput, saveBtn);
+          header.append(editRow);
+        } else {
+          const title = document.createElement("h2");
+          title.className = "section-title";
+          title.innerHTML = `<span class="cat-emoji">${ray.emoji}</span><span>${ray.name}</span>`;
+
+          const selectedInRay = items.filter(i => i.needed).length;
+          const cnt = document.createElement("span");
+          cnt.className = "cat-count";
+          cnt.textContent = `${selectedInRay}/${items.length}`;
+
+          header.append(title, cnt);
+        }
+
+        sec.appendChild(header);
 
         const ul = document.createElement("ul");
         items.forEach(item => {
           const li = document.createElement("li");
-          const label = document.createElement("label");
-          const cb = document.createElement("input");
-          cb.type = "checkbox";
-          cb.checked = item.needed;
-          cb.onchange = () => {
-            const patch = { needed: cb.checked };
-            if (!cb.checked) patch.bought = false;
-            update(ref(db, `salons/${room}/items/${item.id}`), patch);
-          };
-
-          const span = document.createElement("span");
-          span.textContent = item.text;
-          if (item.needed) span.className = "selected-text";
-
-          label.append(cb, span);
-          li.append(label);
 
           if (editMode) {
+            const group = document.createElement("div");
+            group.className = "item-edit-group";
+
+            const input = document.createElement("input");
+            input.className = "item-edit-input";
+            input.type = "text";
+            input.value = item.text;
+            input.placeholder = "Nom, quantité, note (ex. pour farcir)...";
+            input.dataset.editItem = item.id;
+
+            const saveItem = () => {
+              const nextText = input.value.trim();
+              if (nextText && nextText !== item.text) {
+                update(ref(db, `salons/${room}/items/${item.id}`), { text: nextText });
+              }
+            };
+            input.addEventListener("blur", saveItem);
+            input.addEventListener("keydown", (e) => {
+              if (e.key === "Enter") { e.preventDefault(); saveItem(); input.blur(); }
+            });
+
             const del = document.createElement("button");
             del.className = "del";
-            del.title = "Supprimer du catalogue";
+            del.type = "button";
             del.textContent = "Supprimer";
             del.onclick = () => {
-              const backup = { text: item.text, cat: item.cat, needed: item.needed, bought: item.bought };
+              const backup = { text: item.text, rayId: item.rayId, needed: item.needed, bought: item.bought };
               remove(ref(db, `salons/${room}/items/${item.id}`));
               showUndoToast(item.id, backup);
             };
-            li.append(del);
+
+            group.append(input, del);
+            li.append(group);
+          } else {
+            const label = document.createElement("label");
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = item.needed;
+            cb.onchange = () => {
+              const patch = { needed: cb.checked };
+              if (!cb.checked) patch.bought = false;
+              update(ref(db, `salons/${room}/items/${item.id}`), patch);
+            };
+
+            const span = document.createElement("span");
+            span.textContent = item.text;
+            if (item.needed) span.className = "selected-text";
+
+            label.append(cb, span);
+            li.append(label);
           }
 
           ul.appendChild(li);
@@ -692,15 +935,15 @@
           addBox.className = "inline-add";
           const input = document.createElement("input");
           input.type = "text";
-          input.placeholder = `+ Ajouter dans ${cat}... (Entrée)`;
-          input.dataset.addCat = cat;
+          input.placeholder = `+ Ajouter dans ${ray.name}... (Entrée)`;
+          input.dataset.addRay = ray.id;
 
-          // Support collage multi-lignes
           input.addEventListener("paste", (e) => {
             const text = (e.clipboardData || window.clipboardData).getData("text");
-            if (text && text.includes("\n")) {
+            if (text && text.includes("
+")) {
               e.preventDefault();
-              addItemsToCategory(cat, text);
+              addItemsToRay(ray.id, text);
               input.value = "";
             }
           });
@@ -709,10 +952,10 @@
             e.preventDefault();
             const val = input.value.trim();
             if (!val) return;
-            addItemsToCategory(cat, val);
+            addItemsToRay(ray.id, val);
             input.value = "";
             setTimeout(() => {
-              const next = prepareRoot.querySelector(`input[data-add-cat="${CSS.escape(cat)}"]`);
+              const next = prepareRoot.querySelector(`input[data-add-ray="${CSS.escape(ray.id)}"]`);
               if (next) next.focus();
             }, 30);
           });
@@ -724,12 +967,18 @@
         prepareRoot.appendChild(sec);
       });
 
-      if (focusedCat) {
-        const toFocus = prepareRoot.querySelector(`input[data-add-cat="${CSS.escape(focusedCat)}"]`);
-        if (toFocus) toFocus.focus();
+      if (focusedRayId) {
+        const el = prepareRoot.querySelector(`input[data-add-ray="${CSS.escape(focusedRayId)}"]`);
+        if (el) el.focus();
+      } else if (focusedEditItemId) {
+        const el = prepareRoot.querySelector(`input[data-edit-item="${CSS.escape(focusedEditItemId)}"]`);
+        if (el) el.focus();
+      } else if (focusedRayNameId) {
+        const el = prepareRoot.querySelector(`input[data-edit-ray-name="${CSS.escape(focusedRayNameId)}"]`);
+        if (el) el.focus();
       }
 
-      // --- ONGLET 2 : EN MAGASIN ---
+      // --- ONGLET 2 : EN MAGASIN (SANS RÉORDONNANCEMENT) ---
       shopRoot.innerHTML = "";
       if (neededEntries.length === 0) {
         shopRoot.innerHTML = `<div class="empty-state">Aucun article à acheter pour le moment.<br>Va dans l'onglet <strong>Préparer</strong> pour cocher ta liste.</div>`;
@@ -738,17 +987,33 @@
 
       const shopGrouped = {};
       neededEntries.forEach(([id, item]) => {
-        if (!shopGrouped[item.cat]) shopGrouped[item.cat] = [];
-        shopGrouped[item.cat].push({ id, ...item });
+        if (!shopGrouped[item.rayId]) shopGrouped[item.rayId] = [];
+        shopGrouped[item.rayId].push({ id, ...item });
       });
 
-      getOrderedCategories(shopGrouped).forEach(cat => {
-        // Articles non achetés en haut, déjà achetés en bas
-        const items = shopGrouped[cat].sort((a, b) => Number(a.bought) - Number(b.bought));
+      const raysForShop = getSortedRayons(Object.keys(shopGrouped));
+      raysForShop.forEach(ray => {
+        const items = shopGrouped[ray.id];
+        if (!items || items.length === 0) return;
+
         const sec = document.createElement("div");
         sec.className = "section";
+
+        const header = document.createElement("div");
+        header.className = "section-header";
+
+        const title = document.createElement("h2");
+        title.className = "section-title";
+        title.innerHTML = `<span class="cat-emoji">${ray.emoji}</span><span>${ray.name}</span>`;
+
         const rem = items.filter(i => !i.bought).length;
-        sec.innerHTML = `<h2><span>${cat}</span><span class="cat-count">${rem} restant(s)</span></h2>`;
+        const cnt = document.createElement("span");
+        cnt.className = "cat-count";
+        cnt.textContent = `${rem} restant(s)`;
+
+        header.append(title, cnt);
+        sec.appendChild(header);
+
         const ul = document.createElement("ul");
         items.forEach(item => {
           const li = document.createElement("li");
@@ -771,13 +1036,38 @@
       });
     }
 
-    // Tout désélectionner dans Préparer (avec confirmation)
+    // Création d'un nouveau rayon inline en bas
+    document.getElementById("newRayForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const emojiEl = document.getElementById("newRayEmoji");
+      const nameEl = document.getElementById("newRayName");
+      const itemEl = document.getElementById("newRayItem");
+
+      const name = nameEl.value.trim();
+      if (!name) return;
+      const emoji = emojiEl.value.trim() || "🏷️";
+      const rayId = slugifyRayId(name);
+      const maxOrder = Object.values(currentRayons).reduce((m, r) => Math.max(m, typeof r.order === "number" ? r.order : 0), 0);
+
+      set(ref(db, `salons/${room}/rayons/${rayId}`), { name, emoji, order: maxOrder + 1 });
+
+      const firstItem = itemEl.value.trim();
+      if (firstItem) {
+        addItemsToRay(rayId, firstItem);
+      }
+
+      nameEl.value = "";
+      itemEl.value = "";
+      emojiEl.value = "🏷️";
+    });
+
+    // Tout désélectionner dans Préparer
     document.getElementById("clearNeededBtn").onclick = () => {
-      const count = Object.values(currentData).filter(i => i.needed || i.bought).length;
+      const count = Object.values(currentItems).filter(i => i.needed || i.bought).length;
       if (count === 0) return;
       if (!confirm(`Désélectionner les ${count} article(s) de la liste ?`)) return;
-      Object.keys(currentData).forEach(id => {
-        if (currentData[id].needed || currentData[id].bought) {
+      Object.keys(currentItems).forEach(id => {
+        if (currentItems[id].needed || currentItems[id].bought) {
           update(ref(db, `salons/${room}/items/${id}`), { needed: false, bought: false });
         }
       });
@@ -785,16 +1075,16 @@
 
     // Tout décocher dans En magasin
     document.getElementById("uncheckBoughtBtn").onclick = () => {
-      Object.keys(currentData).forEach(id => {
-        if (currentData[id].bought) {
+      Object.keys(currentItems).forEach(id => {
+        if (currentItems[id].bought) {
           update(ref(db, `salons/${room}/items/${id}`), { bought: false });
         }
       });
     };
 
-    // Courses terminées : confirmation + remet à zéro ce qui a été acheté, garde ce qui n'a pas été pris
+    // Courses terminées
     document.getElementById("finishBtn").onclick = () => {
-      const boughtItems = Object.entries(currentData).filter(([, item]) => item.needed && item.bought);
+      const boughtItems = Object.entries(currentItems).filter(([, item]) => item.needed && item.bought);
       if (boughtItems.length === 0) return;
       if (!confirm(`Terminer les courses ? ${boughtItems.length} article(s) acheté(s) seront retirés de la liste.`)) return;
       boughtItems.forEach(([id]) => {
