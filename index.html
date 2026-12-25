@@ -163,6 +163,11 @@
       color: #64748b;
       border: 1px solid var(--border);
     }
+    .btn-danger-ghost {
+      background: transparent;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
 
     .section {
       background: var(--card);
@@ -457,7 +462,7 @@
 
       <div id="prepareRoot"></div>
 
-      <!-- Nouveau rayon inline en bas (remplace "Autre") -->
+      <!-- Nouveau rayon inline en bas -->
       <div class="new-ray-card">
         <h3>➕ Nouveau rayon</h3>
         <form id="newRayForm" class="new-ray-form">
@@ -470,6 +475,7 @@
 
       <div class="actions-row" style="margin-top:16px;">
         <button id="clearNeededBtn" class="btn btn-ghost" type="button">Tout désélectionner</button>
+        <button id="clearAllBtn" class="btn btn-danger-ghost" type="button">Vider la liste</button>
       </div>
     </div>
 
@@ -496,7 +502,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getDatabase, ref, onValue, push, update, remove, set } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+    import { getDatabase, ref, onValue, push, update, remove, set, runTransaction } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
 
     const DB_URL = "https://courses-2fac1-default-rtdb.europe-west1.firebasedatabase.app";
 
@@ -525,74 +531,79 @@
 
     const app = initializeApp({ databaseURL: DB_URL });
     const db = getDatabase(app);
+    const roomRef = ref(db, `salons/${room}`);
+    const initRef = ref(db, `salons/${room}/initialized`);
     const itemsRef = ref(db, `salons/${room}/items`);
     const raysRef = ref(db, `salons/${room}/rayons`);
 
+    // Catalogue par défaut : famille de 2 adultes + 3 enfants, sain, budget classe moyenne
     const DEFAULT_RAYONS = [
       { id: "fruits-legumes", name: "Fruits & Légumes", emoji: "🥦", order: 0 },
-      { id: "cremerie", name: "Crèmerie & Fromages", emoji: "🧀", order: 1 },
-      { id: "viande-poisson", name: "Charcuterie, Viande & Poisson", emoji: "🥓", order: 2 },
-      { id: "epicerie", name: "Boulangerie & Épicerie", emoji: "🥖", order: 3 },
+      { id: "viande-poisson", name: "Viande, Volaille, Poisson & Œufs", emoji: "🍗", order: 1 },
+      { id: "cremerie", name: "Crèmerie & Fromages", emoji: "🧀", order: 2 },
+      { id: "epicerie", name: "Boulangerie, Céréales & Épicerie", emoji: "🌾", order: 3 },
       { id: "surgeles", name: "Surgelés", emoji: "❄️", order: 4 },
-      { id: "boissons", name: "Boissons", emoji: "🍷", order: 5 },
-      { id: "hygiene", name: "Hygiène & Maison", emoji: "🧴", order: 6 }
+      { id: "boissons", name: "Boissons", emoji: "💧", order: 5 },
+      { id: "hygiene", name: "Hygiène & Entretien", emoji: "🧼", order: 6 }
     ];
 
     const DEFAULT_ITEMS = [
-      { text: "Bananes", rayId: "fruits-legumes", needed: true },
-      { text: "1 mangue", rayId: "fruits-legumes", needed: true },
-      { text: "1 citron", rayId: "fruits-legumes", needed: true },
-      { text: "2 champignons (pour farcir)", rayId: "fruits-legumes", needed: true },
-      { text: "Pommes de terre grenailles", rayId: "fruits-legumes", needed: true },
-      { text: "Ail", rayId: "fruits-legumes", needed: true },
-      { text: "Oignons", rayId: "fruits-legumes", needed: true },
-      { text: "Ciboulette", rayId: "fruits-legumes", needed: true },
-      { text: "Pommes", rayId: "fruits-legumes", needed: false },
-      { text: "Tomates", rayId: "fruits-legumes", needed: false },
-      { text: "Salade", rayId: "fruits-legumes", needed: false },
-      { text: "Carottes", rayId: "fruits-legumes", needed: false },
-      { text: "Courgettes", rayId: "fruits-legumes", needed: false },
-      { text: "Avocats", rayId: "fruits-legumes", needed: false },
+      // Fruits & Légumes
+      { text: "Bananes (régime ~1,2 kg)", rayId: "fruits-legumes", needed: true },
+      { text: "Pommes (filet ~1,5 kg)", rayId: "fruits-legumes", needed: true },
+      { text: "Clémentines / Mandarines (2 kg)", rayId: "fruits-legumes", needed: false },
+      { text: "Tomates (1 kg)", rayId: "fruits-legumes", needed: true },
+      { text: "Carottes (1,5 kg)", rayId: "fruits-legumes", needed: true },
+      { text: "Courgettes (4–5 pièces)", rayId: "fruits-legumes", needed: false },
+      { text: "Concombre", rayId: "fruits-legumes", needed: false },
+      { text: "Brocoli", rayId: "fruits-legumes", needed: false },
+      { text: "Salade verte / Batavia", rayId: "fruits-legumes", needed: true },
+      { text: "Pommes de terre (2,5 kg)", rayId: "fruits-legumes", needed: true },
+      { text: "Oignons jaunes (1 kg)", rayId: "fruits-legumes", needed: true },
+      { text: "Ail", rayId: "fruits-legumes", needed: false },
 
-      { text: "3 Monts d'Or", rayId: "cremerie", needed: true },
-      { text: "2 Boursins", rayId: "cremerie", needed: true },
-      { text: "2 St Moret", rayId: "cremerie", needed: true },
-      { text: "Gruyère", rayId: "cremerie", needed: true },
-      { text: "Beurre salé", rayId: "cremerie", needed: true },
-      { text: "Lait", rayId: "cremerie", needed: false },
-      { text: "Œufs", rayId: "cremerie", needed: false },
-      { text: "Yaourts", rayId: "cremerie", needed: false },
-      { text: "Crème fraîche", rayId: "cremerie", needed: false },
+      // Viande, Volaille, Poisson & Œufs
+      { text: "Blancs de poulet (800 g – 1 kg)", rayId: "viande-poisson", needed: true },
+      { text: "Steaks hachés 5 % MG (×6)", rayId: "viande-poisson", needed: false },
+      { text: "Filets de cabillaud ou colin (600–800 g)", rayId: "viande-poisson", needed: false },
+      { text: "Œufs plein air (×12 ou ×18)", rayId: "viande-poisson", needed: true },
+      { text: "Jambon blanc découenné (6–8 tranches)", rayId: "viande-poisson", needed: true },
 
-      { text: "Jambon blanc (×2)", rayId: "viande-poisson", needed: true },
-      { text: "Jambon de pays", rayId: "viande-poisson", needed: true },
-      { text: "2 poitrines fumées", rayId: "viande-poisson", needed: true },
-      { text: "Saumon fumé", rayId: "viande-poisson", needed: true },
-      { text: "Crevettes cuites (pas les toutes petites)", rayId: "viande-poisson", needed: true },
-      { text: "Lardons", rayId: "viande-poisson", needed: false },
-      { text: "Poulet", rayId: "viande-poisson", needed: false },
+      // Crèmerie & Fromages
+      { text: "Lait demi-écrémé (pack 6 L)", rayId: "cremerie", needed: true },
+      { text: "Yaourts nature (×12)", rayId: "cremerie", needed: true },
+      { text: "Fromage blanc / Petit-suisse (1 kg)", rayId: "cremerie", needed: false },
+      { text: "Emmental râpé (300–500 g)", rayId: "cremerie", needed: true },
+      { text: "Beurre doux ou demi-sel (250 g)", rayId: "cremerie", needed: true },
 
-      { text: "Pain de mie sans croûte", rayId: "epicerie", needed: true },
-      { text: "Toasts", rayId: "epicerie", needed: true },
-      { text: "2 pâtes feuilletées", rayId: "epicerie", needed: true },
-      { text: "Chips normales", rayId: "epicerie", needed: true },
-      { text: "Chips au fromage", rayId: "epicerie", needed: true },
-      { text: "Pâtes", rayId: "epicerie", needed: false },
-      { text: "Riz", rayId: "epicerie", needed: false },
+      // Boulangerie, Céréales & Épicerie
+      { text: "Pain complet / Baguettes", rayId: "epicerie", needed: true },
+      { text: "Flocons d'avoine (750 g–1 kg)", rayId: "epicerie", needed: false },
+      { text: "Pain de mie complet (grand format)", rayId: "epicerie", needed: false },
+      { text: "Riz basmati ou complet (1 kg)", rayId: "epicerie", needed: true },
+      { text: "Pâtes complètes ou semi-complètes (1 kg)", rayId: "epicerie", needed: true },
+      { text: "Huile d'olive / Colza", rayId: "epicerie", needed: false },
+      { text: "Coulis / Sauce tomate nature (×3)", rayId: "epicerie", needed: true },
+      { text: "Lentilles ou pois chiches (conserves ×4)", rayId: "epicerie", needed: false },
+      { text: "Thon au naturel (lot ×3)", rayId: "epicerie", needed: false },
+      { text: "Maïs doux (lot ×3)", rayId: "epicerie", needed: false },
+      { text: "Compotes sans sucres ajoutés (pack ×12–20)", rayId: "epicerie", needed: false },
 
-      { text: "2 bûches glacées", rayId: "surgeles", needed: true },
-      { text: "Glace", rayId: "surgeles", needed: false },
-      { text: "Légumes surgelés", rayId: "surgeles", needed: false },
+      // Surgelés
+      { text: "Haricots verts surgelés (1 kg)", rayId: "surgeles", needed: true },
+      { text: "Petits pois / carottes surgelés (1 kg)", rayId: "surgeles", needed: false },
+      { text: "Poêlée de légumes surgelés (750 g)", rayId: "surgeles", needed: false },
 
-      { text: "2 vins blancs", rayId: "boissons", needed: true },
-      { text: "Bières", rayId: "boissons", needed: true },
-      { text: "Soda light", rayId: "boissons", needed: true },
-      { text: "Eau", rayId: "boissons", needed: false },
+      // Boissons
+      { text: "Eau (pack / carafe filtrée)", rayId: "boissons", needed: true },
+      { text: "Jus de fruits 100 % pur jus (×2–3)", rayId: "boissons", needed: false },
 
-      { text: "Bain de bouche", rayId: "hygiene", needed: true },
-      { text: "Dentifrice", rayId: "hygiene", needed: false },
-      { text: "Papier toilette", rayId: "hygiene", needed: false },
-      { text: "Liquide vaisselle", rayId: "hygiene", needed: false }
+      // Hygiène & Entretien
+      { text: "Gel douche familial", rayId: "hygiene", needed: false },
+      { text: "Dentifrice (×2)", rayId: "hygiene", needed: false },
+      { text: "Liquide vaisselle", rayId: "hygiene", needed: true },
+      { text: "Lessive familiale", rayId: "hygiene", needed: false },
+      { text: "Papier toilette (pack ×12)", rayId: "hygiene", needed: true }
     ];
 
     const statusEl = document.getElementById("status");
@@ -616,8 +627,7 @@
 
     let currentItems = {};
     let currentRayons = {};
-    let seededItems = false;
-    let seededRays = false;
+    let seedAttempted = false;
     let editMode = false;
     let filterSelectedOnly = false;
     let searchQuery = "";
@@ -709,44 +719,59 @@
       return { text: raw.text || "", rayId, needed, bought };
     }
 
-    onValue(raysRef, (snapshot) => {
-      statusEl.textContent = "En direct";
-      statusEl.classList.remove("off");
-      const val = snapshot.val();
-      if (!val) {
-        if (!seededRays) {
-          seededRays = true;
-          DEFAULT_RAYONS.forEach(r => set(ref(db, `salons/${room}/rayons/${r.id}`), { name: r.name, emoji: r.emoji, order: r.order }));
+    async function ensureRoomSeeded(roomVal) {
+      if (seedAttempted) return;
+      seedAttempted = true;
+
+      const hasRays = roomVal && roomVal.rayons && Object.keys(roomVal.rayons).length > 0;
+      const hasItems = roomVal && roomVal.items && Object.keys(roomVal.items).length > 0;
+      const alreadyInit = !!(roomVal && roomVal.initialized);
+
+      if (alreadyInit || hasRays || hasItems) {
+        if (!alreadyInit) {
+          await set(initRef, true);
         }
-        currentRayons = {};
-        DEFAULT_RAYONS.forEach(r => { currentRayons[r.id] = { name: r.name, emoji: r.emoji, order: r.order }; });
-        render();
         return;
       }
-      seededRays = true;
-      currentRayons = val;
-      render();
-    }, () => {
-      statusEl.textContent = "Hors ligne / Erreur";
-      statusEl.classList.add("off");
-    });
 
-    onValue(itemsRef, (snapshot) => {
+      await runTransaction(initRef, (current) => {
+        if (current === true) return current;
+        return true;
+      }).then(async (result) => {
+        if (!result.committed) return;
+        const raysPayload = {};
+        DEFAULT_RAYONS.forEach(r => {
+          raysPayload[r.id] = { name: r.name, emoji: r.emoji, order: r.order };
+        });
+        await set(raysRef, raysPayload);
+
+        for (const item of DEFAULT_ITEMS) {
+          await push(itemsRef, { ...item, bought: false });
+        }
+      }).catch(() => {
+        seedAttempted = false;
+      });
+    }
+
+    onValue(roomRef, (snapshot) => {
       statusEl.textContent = "En direct";
       statusEl.classList.remove("off");
       const val = snapshot.val();
-      if (!val) {
-        if (!seededItems) {
-          seededItems = true;
-          DEFAULT_ITEMS.forEach(item => push(itemsRef, { ...item, bought: false }));
-        }
+
+      if (!val || (!val.initialized && !val.rayons && !val.items)) {
+        ensureRoomSeeded(val);
+        currentRayons = {};
+        DEFAULT_RAYONS.forEach(r => {
+          currentRayons[r.id] = { name: r.name, emoji: r.emoji, order: r.order };
+        });
         currentItems = {};
         render();
         return;
       }
-      seededItems = true;
+
+      currentRayons = val.rayons || {};
       currentItems = {};
-      Object.entries(val).forEach(([id, raw]) => {
+      Object.entries(val.items || {}).forEach(([id, raw]) => {
         currentItems[id] = normalizeItem(raw);
       });
       render();
@@ -879,7 +904,7 @@
             input.className = "item-edit-input";
             input.type = "text";
             input.value = item.text;
-            input.placeholder = "Nom, quantité, note (ex. pour farcir)...";
+            input.placeholder = "Nom, quantité, note...";
             input.dataset.editItem = item.id;
 
             const saveItem = () => {
@@ -928,7 +953,6 @@
         });
         sec.appendChild(ul);
 
-        // Champ d'ajout rapide inline en bas de chaque rayon
         if (!searchQuery && !filterSelectedOnly) {
           const addBox = document.createElement("form");
           addBox.className = "inline-add";
@@ -976,7 +1000,7 @@
         if (el) el.focus();
       }
 
-      // --- ONGLET 2 : EN MAGASIN (SANS RÉORDONNANCEMENT) ---
+      // --- ONGLET 2 : EN MAGASIN ---
       shopRoot.innerHTML = "";
       if (neededEntries.length === 0) {
         shopRoot.innerHTML = `<div class="empty-state">Aucun article à acheter pour le moment.<br>Va dans l'onglet <strong>Préparer</strong> pour cocher ta liste.</div>`;
@@ -1069,6 +1093,14 @@
           update(ref(db, `salons/${room}/items/${id}`), { needed: false, bought: false });
         }
       });
+    };
+
+    // Vider complètement la liste du salon (sans re-seed automatique)
+    document.getElementById("clearAllBtn").onclick = () => {
+      const count = Object.keys(currentItems).length;
+      if (count === 0) return;
+      if (!confirm(`Supprimer définitivement les ${count} article(s) de ce salon ?`)) return;
+      set(itemsRef, null);
     };
 
     // Tout décocher dans En magasin
